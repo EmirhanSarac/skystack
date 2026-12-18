@@ -18,10 +18,23 @@
     offline: '<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4-2.4m6 0A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M12 6c3.8 0 7.3 1.3 10 3.5"/><circle cx="12" cy="20" r=".8"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+    factory: '<path d="M3 20V10l5 3.5V10l5 3.5V10l3 2V4h4v16H3Zm4-3h2m3 0h2"/>',
+    ship: '<path d="M3 15h18l-2.5 5h-13L3 15Zm3 0v-4h5v4m0 0V7h5v8M8 11V8"/>',
+    deal: '<path d="M6 3h9l4 4v14H6V3Zm9 0v4h4M9.5 12h6M9.5 16h3.5"/>',
+    chart: '<path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6"/>',
     gift: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 7 4 7.5 5.8 8 7 12 7 12 7Zm0 0c2-4 5-3 4.5-1.2C16 7 12 7 12 7Z"/>',
   };
   const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.star}</svg>`;
   const playLogo = '<svg viewBox="0 0 28 30" aria-hidden="true"><path fill="#00d7fe" d="M1.1.7C.8 1 .6 1.6.6 2.3v25.4c0 .7.2 1.3.5 1.6l.1.1L15.4 15.2v-.4L1.2.6l-.1.1Z"/><path fill="#ffce00" d="m20.1 20-4.7-4.8v-.4l4.7-4.7.1.1 5.6 3.2c1.6.9 1.6 2.4 0 3.3l-5.6 3.2-.1.1Z"/><path fill="#ff3a44" d="M20.2 19.9 15.4 15 1.1 29.3c.5.6 1.4.6 2.4.1l16.7-9.5"/><path fill="#00f076" d="M20.2 10.1 3.5.6C2.5 0 1.6.1 1.1.7L15.4 15l4.8-4.9Z"/></svg>';
+
+  // Store badge: a link once the game is live, a plain "coming soon" badge before that
+  const storeBadge = (g, tr) => g.comingSoon
+    ? `<span class="gp-badge soon">${playLogo}<span><small>${tr ? "YAKINDA" : "COMING SOON TO"}</small>Google Play</span></span>`
+    : `<a class="gp-badge" href="${storeUrl(g.packageId)}" target="_blank" rel="noopener">${playLogo}<span><small>${tr ? "HEMEN İNDİR" : "GET IT ON"}</small>Google Play</span></a>`;
+  $$("[data-store]").forEach((el) => {
+    const g = GAMES.find((x) => x.packageId === el.dataset.store);
+    if (g) el.innerHTML = storeBadge(g, !!el.closest('[data-l="tr"]'));
+  });
 
   /* ---------- Simple bindings ---------- */
   $$("[data-bind]").forEach((el) => (el.textContent = S[el.dataset.bind] || ""));
@@ -42,13 +55,13 @@
         <div class="sc-head">
           <img class="sc-icon" src="${esc(g.icon)}" alt="${esc(g.name)} app icon" width="104" height="104" loading="lazy" />
           <div class="sc-title">
-            <span class="sc-status"><i></i>${esc(g.status || "On Google Play")}</span>
+            <span class="sc-status${g.comingSoon ? " soon" : ""}"><i></i>${esc(g.status || "On Google Play")}</span>
             <h3>${esc(g.name)}${g.subtitle ? `<span>${esc(g.subtitle)}</span>` : ""}</h3>
             <ul class="sc-tags">${(g.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           </div>
           <div class="sc-get">
-            <a class="gp-badge" href="${storeUrl(g.packageId)}" target="_blank" rel="noopener">${playLogo}<span><small>GET IT ON</small>Google Play</span></a>
-            <small>Free · Contains ads</small>
+            ${storeBadge(g)}
+            ${g.note ? `<small>${esc(g.note)}</small>` : ""}
           </div>
         </div>
 
@@ -60,6 +73,7 @@
               ${(g.features || []).map((f) => `
                 <li><span class="f-ic">${icon(f.icon)}</span><div><b>${esc(f.title)}</b><span>${esc(f.text)}</span></div></li>`).join("")}
             </ul>
+            ${g.page ? `<a class="btn-line sc-more" href="${esc(g.page)}">More about ${esc(g.name)} <span aria-hidden="true">→</span></a>` : ""}
           </div>
 
           <div class="sc-gallery">
@@ -98,37 +112,44 @@
     }
     list.innerHTML = html;
 
-    // Rails: buttons, progress, drag
-    $$(".showcase").forEach((card) => {
-      const rail = $(".rail", card), bar = $(".rail-progress i", card);
-      const update = () => {
-        const max = rail.scrollWidth - rail.clientWidth;
-        const vis = rail.clientWidth / rail.scrollWidth;
-        bar.style.width = `${vis * 100}%`;
-        bar.style.transform = `translateX(${max ? (rail.scrollLeft / max) * ((1 - vis) / vis) * 100 : 0}%)`;
-      };
-      rail.addEventListener("scroll", update, { passive: true });
-      addEventListener("resize", update); setTimeout(update, 50);
-      $$(".rc-btn", card).forEach((b) => b.addEventListener("click", () => {
-        rail.scrollBy({ left: +b.dataset.dir * rail.clientWidth * 0.8, behavior: "smooth" });
-      }));
-
-      let down = false, sx = 0, sl = 0, moved = false;
-      rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add("drag"); });
-      addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; rail.scrollLeft = sl - dx; });
-      addEventListener("pointerup", () => { down = false; rail.classList.remove("drag"); });
-      rail.addEventListener("click", (e) => {
-        const shot = e.target.closest(".shot"); if (!shot) return;
-        if (moved) { e.preventDefault(); return; }
-        openLightbox(GAMES[+card.dataset.game].screenshots, +shot.dataset.shot);
-      });
-
+    $$(".showcase", list).forEach((card) => {
+      bindRail(card, GAMES[+card.dataset.game].screenshots);
       // Spotlight follows cursor
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
         card.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
+    });
+  }
+
+  // Galleries written directly in a page (game pages)
+  $$("[data-gallery]").forEach((el) => bindRail(el, $$(".shot img", el).map((i) => i.getAttribute("src"))));
+
+  // Rails: buttons, progress, drag
+  function bindRail(card, shots) {
+    const rail = $(".rail", card), bar = $(".rail-progress i", card);
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (!rail.clientWidth) return; // hidden language block
+      const vis = rail.clientWidth / rail.scrollWidth;
+      bar.style.width = `${vis * 100}%`;
+      bar.style.transform = `translateX(${max ? (rail.scrollLeft / max) * ((1 - vis) / vis) * 100 : 0}%)`;
+    };
+    rail.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update); addEventListener("langchange", update); setTimeout(update, 50);
+    $$(".rc-btn", card).forEach((b) => b.addEventListener("click", () => {
+      rail.scrollBy({ left: +b.dataset.dir * rail.clientWidth * 0.8, behavior: "smooth" });
+    }));
+
+    let down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
+    addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4 && !moved) { moved = true; rail.classList.add("drag"); } rail.scrollLeft = sl - dx; });
+    addEventListener("pointerup", () => { down = false; rail.classList.remove("drag"); });
+    rail.addEventListener("click", (e) => {
+      const shot = e.target.closest(".shot"); if (!shot) return;
+      if (moved) { e.preventDefault(); return; }
+      openLightbox(shots, +shot.dataset.shot);
     });
   }
 
@@ -208,6 +229,29 @@
     size(); addEventListener("resize", size); requestAnimationFrame(draw);
     if (reduced) addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
   }
+
+  /* ---------- Bilingual game pages: [data-l="en|tr"] blocks, #tr in the URL ---------- */
+  if ($("[data-l]")) {
+    const root = document.documentElement;
+    const setLang = (l) => {
+      $$("[data-l]").forEach((el) => (el.hidden = el.dataset.l !== l));
+      $$(".lang-switch button").forEach((b) => { b.classList.toggle("on", b.dataset.lang === l); b.setAttribute("aria-pressed", b.dataset.lang === l); });
+      $$("a[data-keep-lang]").forEach((a) => a.setAttribute("href", a.getAttribute("href").split("#")[0] + (l === "tr" ? "#tr" : "")));
+      root.lang = l;
+      document.title = root.dataset[l === "tr" ? "titleTr" : "titleEn"] || document.title;
+      dispatchEvent(new Event("langchange"));
+    };
+    $$(".lang-switch button").forEach((b) => b.addEventListener("click", () => { setLang(b.dataset.lang); history.replaceState(null, "", "#" + b.dataset.lang); }));
+    const fromHash = () => setLang(location.hash === "#tr" ? "tr" : "en");
+    addEventListener("hashchange", fromHash); fromHash();
+    $$(".js-mail").forEach((a) => (a.href = `mailto:${S.email}`));
+  }
+
+  // Day / night comparison slider
+  $$(".mf-daynight input").forEach((r) => {
+    const f = () => r.parentElement.style.setProperty("--x", `${r.value}%`);
+    r.addEventListener("input", f); f();
+  });
 
   /* ---------- Reveal ---------- */
   if ("IntersectionObserver" in window) {
