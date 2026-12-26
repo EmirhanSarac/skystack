@@ -172,35 +172,30 @@
     });
   }
 
-  /* ---------- Hero phone ---------- */
-  const g0 = GAMES[0];
-  const slides = $("#heroSlides"), dots = $("#heroDots"), chip = $("#heroGameChip");
-  if (g0 && slides) {
-    const shots = g0.gameplay?.length ? g0.gameplay : g0.screenshots || [];
-    slides.innerHTML = shots.map((s, i) => `<img src="${esc(s)}" alt="" class="${i === 0 ? "on" : ""}" ${i ? 'loading="lazy"' : ""} />`).join("");
-    dots.innerHTML = shots.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
-    chip.innerHTML = `<img src="${esc(g0.icon)}" alt="" /><span><b>${esc(g0.name)}</b><small>${esc(g0.status || "On Google Play")}</small></span>`;
-    let cur = 0;
-    const imgs = $$("img", slides), ds = $$("i", dots);
-    if (!reduced && imgs.length > 1) setInterval(() => {
-      imgs[cur].classList.remove("on"); ds[cur].classList.remove("on");
-      cur = (cur + 1) % imgs.length;
-      imgs[cur].classList.add("on"); ds[cur].classList.add("on");
-    }, 3200);
-  }
-  const clock = $("#clock");
-  if (clock) { const d = new Date(); clock.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`; }
+  /* ---------- Hero: one panel per game ---------- */
+  const duo = $("#heroDuo");
+  if (duo) {
+    duo.innerHTML = GAMES.slice(0, 2).map((g) => {
+      const shots = g.hero?.length ? g.hero : g.screenshots || [];
+      return `
+      <a class="hero-panel" style="background:${esc(g.heroBg || "var(--ink-3)")}" href="${esc(g.page || storeUrl(g.packageId))}"${g.page ? "" : ' target="_blank" rel="noopener"'}>
+        <span class="hp-head">
+          <img src="${esc(g.icon)}" alt="" width="56" height="56" />
+          <span><b>${esc(g.name)}</b><small>${esc(g.status || "On Google Play")}</small></span>
+        </span>
+        <span class="hp-phone" aria-hidden="true"><span class="hp-screen">${shots.map((s, i) => `<img src="${esc(s)}" alt="" class="${i ? "" : "on"}" />`).join("")}</span></span>
+      </a>`;
+    }).join("");
 
-  // Parallax tilt on phone
-  const stage = $(".hero-stage"), phone = $("#heroPhone");
-  if (stage && phone && !reduced && matchMedia("(hover: hover)").matches) {
-    stage.addEventListener("pointermove", (e) => {
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      phone.style.setProperty("--ry", `${x * 14}deg`);
-      phone.style.setProperty("--rx", `${-y * 10}deg`);
+    // Each panel cycles through its own screens, half a beat apart
+    if (!reduced) $$(".hp-screen", duo).forEach((box, n) => {
+      const imgs = $$("img", box); let cur = 0;
+      if (imgs.length > 1) setTimeout(() => setInterval(() => {
+        imgs[cur].classList.remove("on");
+        cur = (cur + 1) % imgs.length;
+        imgs[cur].classList.add("on");
+      }, 4000), n * 2000);
     });
-    stage.addEventListener("pointerleave", () => { phone.style.setProperty("--ry", "-8deg"); phone.style.setProperty("--rx", "4deg"); });
   }
 
   /* ---------- Starfield ---------- */

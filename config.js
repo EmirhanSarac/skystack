@@ -5,7 +5,7 @@
 
 window.SITE = {
   // Play Console'daki "geliştirici e-postası" ile AYNI olmalı
-  email: "contact@srcdigital.com",
+  email: "srcdigitalofficial@gmail.com",
   location: "Türkiye",
 
   // Play Store geliştirici sayfan (Play Console > Mağaza varlığı > Geliştirici sayfası)
@@ -63,13 +63,13 @@ window.GAMES = [
       "assets/games/skystack/shot-05.jpg",
       "assets/games/skystack/shot-06.jpg",
     ],
-    // Anasayfadaki telefonda dönen oyun ekranları
-    gameplay: [
-      "assets/games/skystack/screen-01.jpg",
-      "assets/games/skystack/screen-02.jpg",
-      "assets/games/skystack/screen-03.jpg",
-      "assets/games/skystack/screen-04.jpg",
+    // Anasayfanın en üstündeki panel: oyun ekranları (sırayla döner) ve panel rengi. İlk iki oyun gösterilir.
+    hero: [
+      "assets/games/skystack/hero-01.webp",
+      "assets/games/skystack/hero-02.webp",
+      "assets/games/skystack/hero-03.webp",
     ],
+    heroBg: "linear-gradient(170deg, #5b2a86 0%, #c2416b 60%, #ff8a4c 100%)",
   },
   {
     name: "Mega Factory",
@@ -110,5 +110,12 @@ window.GAMES = [
       "assets/games/megafactory/shot-07-en.webp",
       "assets/games/megafactory/shot-08-en.webp",
     ],
+    // Anasayfanın en üstündeki panel: oyun ekranları (sırayla döner) ve panel rengi. İlk iki oyun gösterilir.
+    hero: [
+      "assets/games/megafactory/hero-01.webp",
+      "assets/games/megafactory/hero-02.webp",
+      "assets/games/megafactory/hero-03.webp",
+    ],
+    heroBg: "linear-gradient(170deg, #1556c4 0%, #1e93e0 60%, #46c8f0 100%)",
   },
 ];
