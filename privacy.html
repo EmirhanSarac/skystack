@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — SRC Digital</title>
-  <meta name="description" content="Privacy Policy for SRC Digital games, including Sky Stack: Tower Master." />
-  <meta name="theme-color" content="#0b0b24" />
+  <title>Privacy Policy — Sarac Studio</title>
+  <meta name="description" content="Privacy Policy for Sarac Studio games, including Sky Stack: Tower Master." />
+  <meta name="theme-color" content="#12173c" />
   <link rel="icon" href="assets/brand/favicon.png?v=2" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
-  <canvas id="stars" class="stars" aria-hidden="true"></canvas>
 
   <header class="nav scrolled" id="nav">
     <div class="container nav-inner">
-      <a href="/" class="brand" aria-label="SRC Digital home">
+      <a href="/" class="brand" aria-label="Sarac Studio home">
         <img src="assets/brand/logo.png?v=2" alt="" width="40" height="40" />
-        <span class="wordmark"><b>SRC</b><i>DIGITAL</i></span>
+        <span class="wordmark"><b>Sarac</b> Studio</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="/#games">Games</a>
+        <a href="/mega-factory">Mega Factory</a>
+        <a href="/#sky-stack">Sky Stack</a>
         <a href="/#studio">Studio</a>
         <a href="/#contact">Contact</a>
         <a href="/privacy">Privacy</a>
@@ -46,7 +46,7 @@
 
       <!-- ENGLISH -->
       <article class="legal-body" id="lang-en" lang="en">
-        <p>This policy explains how SRC Digital ("we", "us") handles data in our mobile games published on Google Play (the "Apps"), including <strong>Sky Stack: Tower Master</strong>. <strong>Mega Factory</strong> has no ads and is covered by its own <a href="/mega-factory/privacy">privacy policy</a> instead.</p>
+        <p>This policy explains how Sarac Studio ("we", "us") handles data in our mobile games published on Google Play (the "Apps"), including <strong>Sky Stack: Tower Master</strong>. <strong>Mega Factory</strong> has no ads and is covered by its own <a href="/mega-factory/privacy">privacy policy</a> instead.</p>
 
         <h2><span>01</span>Data we collect</h2>
         <p>Our Apps have no accounts and do not ask for or collect personal information such as your name, email address or phone number. Your game progress (scores, gold, unlocked themes, settings) is stored <strong>only on your device</strong> and is never sent to us.</p>
@@ -76,7 +76,7 @@
 
       <!-- TÜRKÇE -->
       <article class="legal-body" id="lang-tr" lang="tr" hidden>
-        <p>Bu politika, SRC Digital'in Google Play'de yayınladığı mobil oyunlarda ("Uygulama") — <strong>Sky Stack – Kule Ustası</strong> dahil — verilerin nasıl işlendiğini açıklar. <strong>Mega Factory</strong> reklam içermez ve bu politika yerine kendi <a href="/mega-factory/privacy#tr">gizlilik politikasına</a> tabidir.</p>
+        <p>Bu politika, Sarac Studio'nun Google Play'de yayınladığı mobil oyunlarda ("Uygulama") — <strong>Sky Stack – Kule Ustası</strong> dahil — verilerin nasıl işlendiğini açıklar. <strong>Mega Factory</strong> reklam içermez ve bu politika yerine kendi <a href="/mega-factory/privacy#tr">gizlilik politikasına</a> tabidir.</p>
 
         <h2><span>01</span>Topladığımız veriler</h2>
         <p>Uygulamalarımız hesap oluşturmaz ve adınız, e-posta adresiniz, telefon numaranız gibi kişisel bilgileri istemez ve toplamaz. Oyun ilerlemeniz (skor, altın, açılan temalar, ayarlar) <strong>yalnızca cihazınızda</strong> saklanır ve bize gönderilmez.</p>
@@ -109,20 +109,21 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
-        <a href="/" class="brand"><img src="assets/brand/logo.png?v=2" alt="" width="40" height="40" /><span class="wordmark"><b>SRC</b><i>DIGITAL</i></span></a>
+        <a href="/" class="brand"><img src="assets/brand/logo.png?v=2" alt="" width="40" height="40" /><span class="wordmark"><b>Sarac</b> Studio</span></a>
         <nav class="footer-links">
-          <a href="/#games">Games</a><a href="/#studio">Studio</a><a href="/#contact">Contact</a><a href="/privacy">Privacy Policy</a>
+          <a href="/mega-factory">Mega Factory</a>
+        <a href="/#sky-stack">Sky Stack</a><a href="/#studio">Studio</a><a href="/#contact">Contact</a><a href="/privacy">Privacy Policy</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> SRC Digital. All rights reserved.</span>
+        <span>© <span id="year"></span> Sarac Studio. All rights reserved.</span>
         <span class="muted">Google Play is a trademark of Google LLC.</span>
       </div>
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=4"></script>
+  <script src="script.js?v=4"></script>
   <script>
     document.querySelectorAll(".js-mail").forEach((a) => (a.href = "mailto:" + (window.SITE.email || "")));
     const btns = document.querySelectorAll(".lang-switch button");

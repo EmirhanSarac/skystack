@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Factory: Fabrikanı Büyüt | Sarac Studio</title>
+  <meta name="description" content="Küçük bir atölyeden dünya holdingine. Sarac Studio'nun Android oyunları." />
+  <meta property="og:title" content="Mega Factory: Fabrikanı Büyüt" />
+  <meta property="og:description" content="Küçük bir atölyeden dünya holdingine. Sarac Studio'nun Android oyunları." />
+  <meta property="og:image" content="https://sarac.studio/assets/brand/share.jpg?v=2" />
+  <meta name="theme-color" content="#12173c" />
+  <link rel="icon" href="assets/brand/favicon.png?v=2" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <!-- Reklamdan gelenler için sayfa. Yazılar config.js içindeki "ad" alanlarından gelir.
+       /oyna = listedeki ilk oyun, /oyna?oyun=sky-stack = Sky Stack -->
+  <main id="ad"></main>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" data-lb="close" aria-label="Kapat">✕</button>
+    <button class="lb-nav lb-prev" data-lb="prev" aria-label="Önceki">‹</button>
+    <img id="lbImg" alt="" />
+    <button class="lb-nav lb-next" data-lb="next" aria-label="Sonraki">›</button>
+    <div class="lb-count" id="lbCount"></div>
+  </dialog>
+
+  <script src="config.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
